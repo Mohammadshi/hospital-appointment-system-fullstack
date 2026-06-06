@@ -18,4 +18,18 @@ export const authRepository = {
       data,
     });
   },
+
+  updateById(id, data) {
+    return prisma.user.update({
+      where: { id },
+      data,
+    });
+  },
+  
+  findById(id) {
+    return prisma.user.findUnique({
+      where: { id },
+    });
+  }
+  
 };

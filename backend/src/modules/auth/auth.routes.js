@@ -11,6 +11,7 @@ from "./auth.validation.js";
 
 import { authController }
 from "./auth.controller.js";
+import { authenticate } from "../../middleware/auth.middleware.js";
 
 const router = Router();
 
@@ -25,5 +26,26 @@ router.post(
   validate(loginSchema),
   authController.login
 );
+
+
+router.post(
+  "/logout",
+  authenticate,
+  authController.logout
+);
+
+router.get(
+  "/profile",
+  authenticate,
+  authController.getProfile
+);
+
+router.patch(
+  "/update",
+  authenticate,
+  validate(updateSchema),
+  authController.update
+);
+
 
 export default router;
