@@ -20,6 +20,8 @@ model User {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
+  doctor        Doctor?
+
   @@map("users")
 }
 
@@ -27,4 +29,17 @@ enum Role {
   ADMIN
   DOCTOR
   PATIENT
+}
+
+
+
+model Doctor {
+  id            Int    @id @default(autoincrement())
+  userId        String @unique
+  specialty     String?
+  licenseNumber String @unique
+  experience    Int?
+  bio           String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

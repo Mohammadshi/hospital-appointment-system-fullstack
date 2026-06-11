@@ -48,13 +48,32 @@ export const authController = {
   },
   async update(req, res) {
     try {
-      const updatedUser = await authService.update(req.body);
+      const userId = req.user.userId;
+      const updatedUser = await authService.updateUser(userId, req.body);
       return res.status(200).json({
         success: true,
         data: updatedUser,
       });
     } catch (error) {
       return res.status(400).json({
+        success: false,
+        message: error.message,
+      });
+    }
+  },
+  async getProfile(req, res) {
+    try {
+      const userId = req.user.userId;
+
+      const user = await authService.getProfile(userId);
+
+      res.status(200).json({
+        success: true,
+        data: user,
+      });
+
+    } catch (error) {
+      res.status(500).json({
         success: false,
         message: error.message,
       });
