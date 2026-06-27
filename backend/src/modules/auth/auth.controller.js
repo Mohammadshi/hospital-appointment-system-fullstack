@@ -61,22 +61,5 @@ export const authController = {
       });
     }
   },
-  async getProfile(req, res) {
-    try {
-      const userId = req.user.userId;
 
-      const user = await authService.getProfile(userId);
-
-      res.status(200).json({
-        success: true,
-        data: user,
-      });
-
-    } catch (error) {
-      res.status(500).json({
-        success: false,
-        message: error.message,
-      });
-    }
-  },
 };

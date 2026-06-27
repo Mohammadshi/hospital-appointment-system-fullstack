@@ -1,7 +1,6 @@
 import Joi from "joi";
 
 export const createDoctorSchema = Joi.object({
-  userId: Joi.number().required(),
   specialty: Joi.string().optional(),
   licenseNumber: Joi.string().required(),
   experience: Joi.number().optional(),

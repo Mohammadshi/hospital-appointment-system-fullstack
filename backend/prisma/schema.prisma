@@ -7,39 +7,99 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
-  id            String   @id @default(cuid())
-  email         String   @unique
-  password      String
-  role          Role     @default(PATIENT)
-  firstName     String
-  lastName      String
-  phone         String?
-  nationalId    String?  @unique
-  isActive      Boolean  @default(true)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-
-  doctor        Doctor?
-
-  @@map("users")
-}
-
 enum Role {
   ADMIN
   DOCTOR
   PATIENT
 }
 
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
 
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  password      String
+
+  role          Role     @default(PATIENT)
+
+  firstName     String
+  lastName      String
+  phone         String?
+
+  nationalId    String?  @unique
+
+  isActive      Boolean  @default(true)
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  doctor        Doctor?
+  patient       Patient?
+
+  
+  @@map("users")
+}
 
 model Doctor {
-  id            Int    @id @default(autoincrement())
-  userId        String @unique
-  specialty     String?
-  licenseNumber String @unique
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  specialty     String
+  licenseNumber String   @unique
+
   experience    Int?
   bio           String?
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user          User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  appointments  Appointment[]
+
+  @@map("doctors")
 }
+
+model Patient {
+  id        String   @id @default(cuid())
+
+  userId        String   @unique
+
+  birthDate     DateTime?
+  gender        String?
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user          User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  appointments Appointment[]
+
+  @@map("patients")
+}
+
+model Appointment {
+  id         String   @id @default(cuid())
+
+  patientId  String
+  doctorId   String
+
+  date       DateTime
+
+  status     AppointmentStatus @default(PENDING)
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  doctor  Doctor  @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@map("appointments")
+}
+

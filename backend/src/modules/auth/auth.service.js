@@ -96,23 +96,6 @@ export const authService = {
 
     return updatedUser;
   },
-  async getProfile(userId) {
-    const user = await authRepository.findById(userId);
-
-    if (!user) {
-      throw new Error("User not found");
-    }
-
-    return {
-      id: user.id,
-      firstName: user.firstName,
-      lastName: user.lastName,
-      email: user.email,
-      phone: user.phone,
-      role: user.role,
-      createdAt: user.createdAt,
-    };
-  },
 };
 
 

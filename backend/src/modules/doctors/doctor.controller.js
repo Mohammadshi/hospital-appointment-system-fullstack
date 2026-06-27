@@ -3,7 +3,10 @@ import { doctorService } from "./doctor.service.js";
 export const doctorController = {
   async create(req, res, next) {
     try {
-      const doctor = await doctorService.createDoctor(req.body);
+      const doctor = await doctorService.createDoctor({
+        ...req.body,
+        userId: req.user.userId
+      });
       res.status(201).json(doctor);
     } catch (err) {
       next(err);

@@ -15,7 +15,6 @@ router.post("/login", validate(loginSchema), authController.login);
 
 router.post("/logout", authenticate, authController.logout);
 
-router.get("/profile", authenticate, authController.getProfile);
 router.patch(
   "/update",
   authenticate,

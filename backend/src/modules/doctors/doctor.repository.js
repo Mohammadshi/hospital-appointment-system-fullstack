@@ -2,6 +2,7 @@ import prisma from "../../config/prisma.js";
 
 export const doctorRepository = {
   create(data) {
+    console.log(data);
     return prisma.doctor.create({
       data,
       include: { user: true },
@@ -18,6 +19,7 @@ export const doctorRepository = {
   findByUserId(userId) {
     return prisma.doctor.findUnique({
       where: { userId },
+      include: { user: true },
     });
   },
 
