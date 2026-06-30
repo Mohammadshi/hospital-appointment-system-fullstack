@@ -26,21 +26,21 @@ router.get(
   adminController.doctors
 );
 
-router.delete(
-  "/users/:id",
-  authenticate,
-  isAdmin,
-  validate(idSchema, "params"),
-  adminController.deleteUser
-);
-
 router.patch(
   "/users/:id/role",
   authenticate,
   isAdmin,
-  validate(idSchema, "params"),
   validate(updateUserRoleSchema),
   adminController.updateRole
 );
+
+
+router.delete(
+  "/users/:id",
+  authenticate,
+  isAdmin,
+  adminController.deleteUser
+);
+
 
 export default router;

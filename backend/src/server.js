@@ -11,6 +11,7 @@ import userRoutes from "./modules/users/user.route.js";
 import doctorRoutes from "./modules/doctors/doctor.routes.js";
 import patientRoutes from "./modules/patients/patient.routes.js";
 import adminRoutes from "./modules/admin/admin.routes.js";
+import appointmentRoutes from "./modules/appointments/appointment.routes.js";
 // import errorHandler from './middleware/errorHandler.js';
 
 dotenv.config();
@@ -31,6 +32,7 @@ app.use("/user", userRoutes);
 app.use("/doctor", doctorRoutes);
 app.use("/patient", patientRoutes);
 app.use("/admin", adminRoutes);
+app.use("/appointment", appointmentRoutes);
 
 // Route تست
 app.get("/", (req, res) => {

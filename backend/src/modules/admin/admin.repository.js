@@ -5,15 +5,17 @@ const adminRepository = {
     return prisma.user.findMany({
       include: {
         patient: true,
-        doctor: true,
       },
     });
   },
 
   getDoctors() {
-    return prisma.doctor.findMany({
+    return prisma.user.findMany({
+      where: {
+        role: "DOCTOR",
+      },
       include: {
-        user: true,
+        doctor: true,
       },
     });
   },

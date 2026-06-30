@@ -5,7 +5,7 @@ const adminController = {
     try {
       const users = await adminService.getUsers();
 
-      res.json(users);
+      res.json({ "adminPage, get all users except doctors": users });
     } catch (err) {
       next(err);
     }
@@ -15,7 +15,7 @@ const adminController = {
     try {
       const doctors = await adminService.getDoctors();
 
-      res.json(doctors);
+      res.json({ "adminPage,get doctors": doctors });
     } catch (err) {
       next(err);
     }
@@ -26,7 +26,7 @@ const adminController = {
       await adminService.deleteUser(req.params.id);
 
       res.json({
-        message: "User deleted",
+        message: "adminPage, User deleted",
       });
     } catch (err) {
       next(err);
@@ -40,8 +40,7 @@ const adminController = {
 
         req.body.role
       );
-
-      res.json(user);
+      res.json({ "adminPage, update user": user });
     } catch (err) {
       next(err);
     }
